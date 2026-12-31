@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b17">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://images.unsplash.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<title>Local & Co. — Editable Business Website</title>
+<style>
+:root{--ink:#14211b;--muted:#68766e;--cream:#f6f4ed;--paper:#fffefa;--green:#245b43;--lime:#d7f06a;--line:#e7e8df;--shadow:0 18px 55px rgba(20,33,27,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}.wrap{width:min(1160px,92%);margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:22px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--green)}.navlinks{display:flex;gap:28px;font-size:13px;color:#526057}.navlinks a:hover{color:var(--green)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--green);color:white;padding:14px 21px;font-size:13px;font-weight:700;cursor:pointer}.nav-cta{padding:11px 18px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:72px 0 76px}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e8eddf;color:var(--green);padding:8px 12px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#6c9b4b}.hero h1{font-size:clamp(42px,6vw,70px);line-height:.99;letter-spacing:-3.8px;margin:22px 0 18px;max-width:580px}.hero h1 em{font-style:normal;color:var(--green)}.hero p{font-size:16px;line-height:1.7;color:var(--muted);max-width:480px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn.light{background:transparent;color:var(--ink);border:1px solid #cfd5ca}.hero-note{font-size:11px!important;margin-top:17px;color:#879189!important}.visual{position:relative;min-height:460px;border-radius:28px;background:#dce6d6;overflow:hidden;box-shadow:var(--shadow)}.visual img{width:100%;height:460px;object-fit:cover;display:block}.float-card{position:absolute;left:18px;bottom:18px;background:#fffefa;border-radius:16px;padding:15px 18px;box-shadow:var(--shadow);max-width:220px}.float-card strong{display:block;font-size:13px}.float-card small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.rating{position:absolute;right:18px;top:18px;background:#fffefa;border-radius:14px;padding:12px 15px;font-size:12px;font-weight:800}
+.trust{background:var(--paper);border-block:1px solid var(--line);padding:24px 0}.trust-inner{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.trust-label{font-size:11px;color:#879189;text-transform:uppercase;letter-spacing:1.3px;font-weight:800}.trust-item{font-size:13px;font-weight:800;color:#526057}
+.section{padding:78px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}.kicker{font-size:11px;color:var(--green);font-weight:900;letter-spacing:1.4px;text-transform:uppercase}.section h2{font-size:clamp(30px,4vw,45px);letter-spacing:-2px;margin:10px 0 0}.section-head p{max-width:390px;color:var(--muted);font-size:14px;line-height:1.65;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s}.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.card img{width:100%;height:205px;object-fit:cover;display:block}.card-body{padding:19px}.tag{font-size:10px;color:var(--green);font-weight:900;letter-spacing:1px;text-transform:uppercase}.card h3{font-size:19px;margin:8px 0}.card p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:17px;font-size:12px;font-weight:800}.arrow{width:31px;height:31px;border-radius:50%;background:#edf1e8;display:grid;place-items:center;color:var(--green)}
+.banner{background:var(--green);color:white;border-radius:26px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:25px}.banner h2{font-size:clamp(27px,4vw,42px);letter-spacing:-1.8px;margin:0 0 10px}.banner p{color:#d5e2d8;font-size:14px;line-height:1.6;max-width:530px;margin:0}.banner .btn{background:var(--lime);color:var(--ink);white-space:nowrap}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{background:var(--paper);padding:23px;border:1px solid var(--line);border-radius:18px}.feature-icon{width:39px;height:39px;background:#edf1e8;color:var(--green);border-radius:12px;display:grid;place-items:center;font-size:18px}.feature h3{font-size:16px;margin:16px 0 8px}.feature p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+.contact{background:#e9eee5;padding:65px 0}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.contact h2{font-size:clamp(32px,4vw,48px);letter-spacing:-2px;margin:12px 0}.contact p{font-size:14px;color:var(--muted);line-height:1.7}.contact-box{background:var(--paper);padding:25px;border-radius:20px;border:1px solid #dfe5da}.contact-row{display:flex;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.contact-row:last-child{border:0}.contact-row b{display:block;font-size:11px;color:#8a948c;margin-bottom:4px;text-transform:uppercase;letter-spacing:.8px}
+footer{padding:24px 0;background:#101b17;color:#dbe3dc}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;color:#aab8ae}.foot strong{color:white;font-size:16px}
+#editToggle{position:fixed;right:16px;bottom:16px;z-index:9999;box-shadow:0 8px 25px
+#0003;pointer-events:auto}
+.editor{position:fixed;z-index:10000;right:0;top:0;height:100dvh;width:min(410px,100%);background:#fffefa;box-shadow:-15px 0 50px #0002;transform:translateX(110%);transition:transform .25s;overflow:auto;padding:22px}.editor.open{transform:translateX(0)}.editor-head{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-22px;background:#fffefa;padding:10px 0 16px;z-index:2;border-bottom:1px solid var(--line)}.editor h2{font-size:22px;margin:0}.close{border:0;background:#edf1e8;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:20px}.editor-intro{font-size:12px;color:var(--muted);line-height:1.5}.field{margin:16px 0}.field label{display:block;font-size:11px;font-weight:800;color:#526057;margin-bottom:7px;text-transform:uppercase;letter-spacing:.6px}.field input,.field textarea{width:100%;border:1px solid #dce1d8;border-radius:10px;padding:11px 12px;background:white;color:var(--ink);font-size:13px}.field textarea{min-height:75px;resize:vertical}.field input[type=file]{padding:9px}.editor-actions{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.editor-actions button{border:0;border-radius:10px;padding:12px 14px;font-size:12px;font-weight:800;cursor:pointer}.save{background:var(--green);color:white}.reset{background:#edf1e8;color:var(--ink)}.status{font-size:12px;color:var(--green);min-height:18px}.local-note{background:#f0f3eb;border-radius:12px;padding:12px;font-size:11px;color:#58665c;line-height:1.5}
+@media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:48px 0 55px;gap:30px}.hero h1{letter-spacing:-2.4px}.visual,.visual img{min-height:320px;height:320px}.section{padding:58px 0}.section-head{display:block}.section-head p{margin-top:13px}.cards,.features{grid-template-columns:1fr}.card img{height:220px}.banner{display:block;padding:30px 24px}.banner .btn{margin-top:20px}.contact-grid{grid-template-columns:1fr;gap:20px}.trust-inner{justify-content:center}.trust-label{width:100%;text-align:center}}
+
+/* Premium depth, motion and accessibility layer */
+:root{--shadow:0 24px 70px rgba(20,33,27,.13);--shadow-deep:0 32px 90px rgba(13,31,22,.2)}
+body{background:radial-gradient(circle at 85% 8%,#e7eddf 0,transparent 27%),var(--cream)}
+nav{position:relative;z-index:5;backdrop-filter:blur(14px)}
+.nav-cta,.btn{min-height:46px;box-shadow:0 8px 18px rgba(36,91,67,.16);transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
+.nav-cta:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 14px 26px rgba(36,91,67,.23)}
+.hero{perspective:1200px}
+.visual{transform:rotateY(-5deg) rotateX(2deg);transform-style:preserve-3d;box-shadow:var(--shadow-deep);border:1px solid rgba(255,255,255,.7);transition:transform .45s ease,box-shadow .45s ease}
+.visual:hover{transform:rotateY(0) rotateX(0) translateY(-5px);box-shadow:0 38px 95px rgba(13,31,22,.23)}
+.visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 42%,rgba(12,35,23,.12))}
+.float-card,.rating{z-index:1;transform:translateZ(28px);box-shadow:0 18px 40px rgba(20,33,27,.18)}
+.card,.feature,.contact-box{transform-style:preserve-3d;box-shadow:0 8px 24px rgba(20,33,27,.045);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.card:hover{transform:translateY(-8px) rotateX(1.5deg);box-shadow:0 25px 50px rgba(20,33,27,.14);border-color:#d3ddce}
+.card img{transition:transform .55s ease}.card:hover img{transform:scale(1.035)}
+.feature:hover,.contact-box:hover{transform:translateY(-4px);box-shadow:0 20px 45px rgba(20,33,27,.1)}
+.banner{box-shadow:0 25px 55px rgba(20,33,27,.16);position:relative;overflow:hidden}
+.banner:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff24;border-radius:50%;right:-75px;top:-125px;box-shadow:0 0 0 28px #ffffff0b,0 0 0 58px #ffffff08;pointer-events:none}
+.editor{border-left:1px solid #dfe5da;box-shadow:-25px 0 70px rgba(9,20,14,.22)}
+.field input:focus,.field textarea:focus{outline:3px solid #245b4326;border-color:var(--green)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9abf39;outline-offset:3px}
+#editToggle{min-height:48px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:760px){.visual{transform:none}.visual:hover{transform:translateY(-3px)}.hero{perspective:none}.card:hover{transform:translateY(-3px)}.section{overflow:clip}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+
+/* Cinematic full-bleed scene: low-key light, optical depth and scroll-camera motion */
+:root{--night:#080d0b;--soft-white:#f4f3ec}
+nav{width:100%!important;max-width:none!important;padding-inline:max(4%,calc((100% - 1160px)/2));background:#f6f4edee}
+.hero-scene{height:min(900px,calc(100svh - 76px));min-height:650px;position:relative;isolation:isolate;overflow:hidden;background:#080d0b;color:#f4f3ec;display:flex;align-items:center}
+.hero-backdrop,.hero-scene-image,.hero-shade,.hero-grain{position:absolute;inset:-7%;width:114%;height:114%;pointer-events:none}
+.hero-backdrop{background:radial-gradient(ellipse at 70% 45%,#536455 0,#1c2921 34%,#080d0b 76%);filter:blur(28px);transform:scale(1.08)}
+.hero-scene-image{object-fit:cover;object-position:center 48%;filter:brightness(.48) saturate(.72) contrast(1.12);transform:scale(1.08);will-change:transform;transition:filter .5s}
+.hero-shade{background:linear-gradient(90deg,rgba(4,9,7,.94) 0%,rgba(5,10,8,.76) 38%,rgba(5,10,8,.18) 76%,rgba(5,10,8,.42) 100%),linear-gradient(0deg,#080d0b 0%,transparent 25%,rgba(0,0,0,.14) 100%)}
+.hero-grain{opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+.hero-scene-content{position:relative;z-index:2;padding-top:20px;padding-bottom:65px;transform:translateZ(0)}
+.scene-meta{display:flex;align-items:center;gap:12px;color:#d2d9cf;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:2px}.scene-line{width:35px;height:1px;background:#c3d77b}.scene-index{margin-left:30px;color:#a7b1a7}
+.hero-scene h1{font-size:clamp(54px,8.2vw,112px);line-height:.91;letter-spacing:-.075em;max-width:850px;margin:34px 0 22px;text-shadow:0 9px 35px #0008;color:#f6f5ee}.hero-scene h1 em{color:#d9e6a1;font-style:normal}.hero-scene p{max-width:490px;color:#d0d7ce;font-size:15px;line-height:1.75}.hero-scene .btn{background:#d9e6a1;color:#101710;box-shadow:0 12px 34px #0005}.hero-scene .btn.light{background:#ffffff12;color:#fff;border:1px solid #ffffff55;backdrop-filter:blur(12px)}.hero-scene .hero-note{color:#b2bdb3!important}.scene-caption{position:absolute;z-index:2;bottom:32px;left:4%;right:4%;display:flex;justify-content:space-between;color:#c4cec3;font-size:9px;letter-spacing:2px;font-weight:800}.scene-float{left:auto;right:5%;bottom:95px;max-width:235px;background:#e7eadfdd;backdrop-filter:blur(18px);transform:translateZ(50px);border:1px solid #ffffff70}.scroll-cue{position:absolute;right:4%;top:50%;writing-mode:vertical-rl;color:#c3cec3;font-size:9px;letter-spacing:2px;display:flex;align-items:center;gap:12px}.scroll-cue span{height:42px;width:1px;background:#d9e6a1}
+.exploded-section{background:#0c1410;color:#f2f2e9;padding:110px 0 125px;overflow:hidden;position:relative}.exploded-section:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 48%,#26392d 0,transparent 42%);pointer-events:none}.exploded-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center;position:relative;z-index:1}.exploded-copy .kicker{color:#c5d78a}.exploded-copy h2{font-size:clamp(34px,5vw,64px);line-height:1.02;letter-spacing:-.06em;margin:20px 0}.exploded-copy h2 em{font-style:normal;color:#cbdc91}.exploded-copy p{color:#aeb9ae;max-width:360px;line-height:1.8;font-size:14px}.exploded-legend{display:grid;gap:13px;margin-top:32px;color:#d9e0d6;font-size:11px;letter-spacing:.7px}.exploded-legend i{font-style:normal;color:#c7da8c;margin-right:12px}
+.exploded-stage{height:510px;position:relative;perspective:1100px;transform-style:preserve-3d;will-change:transform}.exploded-orbit{position:absolute;left:50%;top:50%;width:390px;height:390px;border:1px solid #d9e6a124;border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-22deg)}.orbit-two{width:300px;height:300px;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(38deg);border-color:#d9e6a116}.exploded-layer{position:absolute;left:50%;top:50%;width:min(390px,76%);height:185px;border:1px solid
+#e7f1d33d;border-radius:18px;display:flex;flex-direction:column;justify-content:space-between;padding:20px 24px;box-shadow:0 28px 70px #0008;transform-style:preserve-3d;backdrop-filter:blur(5px);overflow:hidden}.exploded-layer:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff20,transparent 55%);pointer-events:none}.exploded-layer span{font-size:9px;letter-spacing:2px;color:#d5e4b0}.exploded-layer b{font-size:28px;line-height:1.05;letter-spacing:-1px}.layer-back{background:linear-gradient(135deg,#566b51,#1b2c22);transform:translate(-43%,-125%) rotateZ(-9deg) rotateY(-18deg);filter:blur(1.5px);opacity:.72}.layer-mid{background:linear-gradient(135deg,#9ba77c,#43563d);transform:translate(-53%,-42%) rotateZ(6deg) rotateY(-12deg);filter:blur(.35px);opacity:.9}.layer-front{background:linear-gradient(135deg,#e2e6d1,#819274);color:#162116;transform:translate(-39%,42%) rotateZ(-4deg) rotateY(-8deg)}.layer-front span{color:#40513a}.exploded-pin{position:absolute;color:#d8e6a1;font-size:11px;letter-spacing:1px}.exploded-pin span{display:block;color:#aab8a8;font-size:8px;margin-top:5px;letter-spacing:1.3px}.pin-a{right:2%;bottom:21%}.pin-b{left:0;top:46%}.pin-c{right:4%;top:12%}
+@media(max-width:760px){nav{height:66px;padding-inline:4%}.hero-scene{height:calc(100svh - 66px);min-height:640px;align-items:flex-end}.hero-scene-image{object-position:58% center}.hero-shade{background:linear-gradient(0deg,rgba(4,9,7,.97) 0%,rgba(4,9,7,.78) 48%,rgba(4,9,7,.25) 100%)}.hero-scene-content{padding-bottom:115px}.hero-scene h1{font-size:clamp(52px,14vw,78px);margin-top:25px}.hero-scene p{font-size:14px;max-width:95%}.scene-index{margin-left:auto}.scene-caption{bottom:22px;font-size:8px}.scene-float{display:none}.scroll-cue{display:none}.exploded-section{padding:75px 0 65px}.exploded-layout{grid-template-columns:1fr;gap:10px}.exploded-stage{height:390px;transform:scale(.88);transform-origin:top center;margin-bottom:-45px}.exploded-layer{width:75%;height:145px;padding:15px}.exploded-layer b{font-size:23px}.exploded-orbit{width:300px;height:300px}.pin-a{right:0}.pin-b{left:-2%}.pin-c{right:0}}
+@media(prefers-reduced-motion:reduce){.hero-scene-image{transform:none!important}.exploded-stage{transform:none!important}}
+
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <a class="brand" href="#"><span id="brandA">LOCAL</span><span>&</span><span id="brandB">CO.</span></a>
+  <div class="navlinks"><a href="#collection">Products / Services</a><a href="#benefits">Why choose us</a><a href="#contact">Contact</a></div>
+  <a class="nav-cta" href="#contact">Contact us ↗</a>
+</nav>
+<main>
+<section class="hero-scene" id="heroScene">
+  <div class="hero-backdrop"></div>
+  <img class="hero-scene-image" id="heroImg" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2200&q=90" alt="Business main photo">
+  <div class="hero-shade"></div><div class="hero-grain"></div>
+  <div class="hero-scene-content wrap">
+    <div class="scene-meta"><span class="scene-line"></span><span id="eyebrow">Your neighbourhood favourite</span><span class="scene-index">01 / DISCOVER</span></div>
+    <h1 id="heroTitle">Good things.<br><em>Right around</em><br>the corner.</h1>
+    <p id="heroDesc">A welcoming local business with carefully chosen products, friendly service and everything you need in one place. Browse a little, discover something new, then come visit us.</p>
+    <div class="actions"><a class="btn" href="#collection" id="heroButton">Explore our collection ↗</a><a class="btn light" href="#contact">Visit our store</a></div>
+    <p class="hero-note">A sample website concept. Use “Edit this website” to add your own business details.</p>
+  </div>
+  <div class="scene-caption"><span>LOCAL / PERSONAL / DISTINCT</span><span id="rating">★ 4.9 CUSTOMER LOVE</span></div>
+  <div class="float-card scene-float"><strong id="floatTitle">A little shop with a lot to offer.</strong><small id="floatDesc">Thoughtfully picked. Locally loved.</small></div>
+  <div class="scroll-cue"><span></span> SCROLL TO EXPLORE</div>
+</section>
+<section class="exploded-section" id="explodedView">
+  <div class="wrap exploded-layout">
+    <div class="exploded-copy"><div class="kicker">DETAIL / 01 — THE EXPERIENCE</div><h2>More than a storefront.<br><em>A closer look.</em></h2><p>Every detail has a place. Explore the layers behind the products, service and experience that make this business different.</p><div class="exploded-legend"><span><i>01</i> The collection</span><span><i>02</i> The craft</span><span><i>03</i> The experience</span></div></div>
+    <div class="exploded-stage" aria-label="Three-dimensional exploded view of the business experience">
+      <div class="exploded-orbit orbit-one"></div><div class="exploded-orbit orbit-two"></div>
+      <div class="exploded-layer layer-back"><span>03 / EXPERIENCE</span><b>Thoughtfully<br>considered</b></div>
+      <div class="exploded-layer layer-mid"><span>02 / DETAIL</span><b>Made to<br>stand out</b></div>
+      <div class="exploded-layer layer-front"><span>01 / COLLECTION</span><b>Discover<br>something new</b></div>
+      <div class="exploded-pin pin-a">01 <span>THE COLLECTION</span></div><div class="exploded-pin pin-b">02 <span>THE DETAILS</span></div><div class="exploded-pin pin-c">03 <span>THE EXPERIENCE</span></div>
+    </div>
+  </div>
+</section>
+<div class="trust"><div class="wrap trust-inner"><span class="trust-label">The local difference</span><span class="trust-item">✦ Personal service</span><span class="trust-item">✦ Quality picks</span><span class="trust-item">✦ Easy to reach</span><span class="trust-item">✦ Proudly local</span></div></div>
+<section class="section wrap" id="collection"><div class="section-head"><div><div class="kicker">A few customer favourites</div><h2 id="collectionTitle">Explore what we offer.</h2></div><p id="collectionDesc">Showcase your best-selling products or services with clear photos, simple descriptions and direct ways for customers to enquire.</p></div>
+<div class="cards">
+<article class="card"><img id="photo1" src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=85" alt="Product one"><div class="card-body"><span class="tag" id="tag1">Customer favourite</span><h3 id="name1">Thoughtful picks</h3><p id="desc1">Highlight popular items and help visitors find something they will love.</p><div class="card-foot"><span id="price1">Ask in store</span><span class="arrow">↗</span></div></div></article>
+<article class="card"><img id="photo2" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85" alt="Product two"><div class="card-body"><span class="tag" id="tag2">New arrivals</span><h3 id="name2">Fresh finds</h3><p id="desc2">Give new arrivals and seasonal collections the attention they deserve.</p><div class="card-foot"><span id="price2">See what's new</span><span class="arrow">↗</span></div></div></article>
+<article class="card"><img id="photo3" src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=900&q=85" alt="Product three"><div class="card-body"><span class="tag" id="tag3">Made for you</span><h3 id="name3">Everyday essentials</h3><p id="desc3">Organise your products or services so customers can browse with ease.</p><div class="card-foot"><span id="price3">Find your pick</span><span class="arrow">↗</span></div></div></article>
+</div></section>
+<section class="wrap"><div class="banner"><div><h2 id="bannerTitle">Your next favourite find<br>is closer than you think.</h2><p id="bannerDesc">Drop by, explore the collection and let our team help you find exactly what you need.</p></div><a class="btn" href="#contact" id="bannerButton">Plan your visit ↗</a></div></section>
+<section class="section wrap" id="benefits"><div class="section-head"><div><div class="kicker">A better way to shop local</div><h2 id="benefitTitle">Small details. Better service.</h2></div><p id="benefitDesc">A business website should answer the questions customers ask before they visit — without making them search all over the internet.</p></div><div class="features"><div class="feature"><div class="feature-icon">✦</div><h3 id="featureTitle1">Products at a glance</h3><p id="featureDesc1">Present your products, services, prices and special offers in one organised place.</p></div><div class="feature"><div class="feature-icon">⌖</div><h3 id="featureTitle2">Easy to find</h3><p id="featureDesc2">Show your address and directions so customers know exactly where to visit.</p></div><div class="feature"><div class="feature-icon">↗</div><h3 id="featureTitle3">Quick enquiries</h3><p id="featureDesc3">Let customers contact your business directly instead of losing them to a long search.</p></div></div></section>
+<section class="contact" id="contact"><div class="wrap contact-grid"><div><div class="kicker">Come say hello</div><h2 id="contactTitle">We'd love to<br>see you in store.</h2><p id="contactDesc">Have a question about a product or service? Get in touch, or visit us at our local store.</p><a class="btn" id="emailLink" href="mailto:chetasjindal8@gmail.com">Send an enquiry ↗</a></div><div class="contact-box"><div class="contact-row"><span>⌖</span><div><b>Location</b><span id="address">Barnala, Punjab, India</span></div></div><div class="contact-row"><span>◷</span><div><b>Opening hours</b><span id="hours">Monday – Sunday · Add your timings</span></div></div><div class="contact-row"><span>✉</span><div><b>Email</b><span id="emailText">chetasjindal8@gmail.com</span></div></div><div class="contact-row"><span>☎</span><div><b>Phone / WhatsApp</b><span id="phoneText">Add your business number</span></div></div><div class="contact-row"><span>↗</span><div><b>Directions</b><a id="mapLink" style="color:#245b43;font-weight:700" href="https://www.google.com/maps" target="_blank" rel="noopener">Open Google Maps ↗</a></div></div></div></div></section>
+</main>
+<footer><div class="wrap foot"><strong id="footerName">LOCAL&CO.</strong><span id="footerLine">Your local business, presented professionally.</span><span>For website contact :- chetasjindal8@gmail.com</span></div></footer>
+
+<button class="btn" id="editToggle">✎ Edit this website</button>
+<aside class="editor" id="editor" aria-label="Website editor">
+<div class="editor-head"><h2>Customise your website</h2><button class="close" id="closeEditor" aria-label="Close">×</button></div>
+<p class="editor-intro">Change the details and upload photos. Press Save to keep your changes on this device.</p>
+<div class="field"><label>Business name</label><input id="eBusiness" placeholder="e.g. Sharma Boutique"></div>
+<div class="field"><label>Small heading</label><input id="eEyebrow" placeholder="Your neighbourhood favourite"></div>
+<div class="field"><label>Main headline</label><textarea id="eHeadline" placeholder="Write your main headline"></textarea></div>
+<div class="field"><label>About your business</label><textarea id="eAbout"></textarea></div>
+<div class="field"><label>Main photo</label><input type="file" id="eHeroPhoto" accept="image/png,image/jpeg,image/webp,image/gif"></div>
+<div class="field"><label>Product / service 1 — name</label><input id="eName1"><label style="margin-top:8px">Description</label><textarea id="eDesc1"></textarea><labelstyle="margin-top:8px">Price / call to action</label><input id="ePrice1"><label style="margin-top:8px">Photo</label><input type="file" id="ePhoto1" accept="image/png,image/jpeg,image/webp,image/gif"></div>
+<div class="field"><label>Product / service 2 — name</label><input id="eName2"><label style="margin-top:8px">Description</label><textarea id="eDesc2"></textarea><label style="margin-top:8px">Price / call to action</label><input id="ePrice2"><label style="margin-top:8px">Photo</label><input type="file" id="ePhoto2" accept="image/png,image/jpeg,image/webp,image/gif"></div>
+<div class="field"><label>Product / service 3 — name</label><input id="eName3"><label style="margin-top:8px">Description</label><textarea id="eDesc3"></textarea><label style="margin-top:8px">Price / call to action</label><input id="ePrice3"><label style="margin-top:8px">Photo</label><input type="file" id="ePhoto3" accept="image/png,image/jpeg,image/webp,image/gif"></div>
+<div class="field"><label>Address</label><input id="eAddress"></div>
+<div class="field"><label>Opening hours</label><input id="eHours"></div>
+<div class="field"><label>Business email</label><input id="eEmail" type="email"></div>
+<div class="field"><label>Phone / WhatsApp number</label><input id="ePhone" type="tel"></div>
+<div class="field"><label>Google Maps link</label><input id="eMap" type="url" placeholder="Paste your Google Maps link"></div>
+<div class="editor-actions"><button class="save" id="saveBtn">Save changes</button><button class="reset" id="resetBtn">Reset demo</button></div>
+<div class="status" id="status" role="status"></div>
+<div class="local-note"><b>Device-only storage:</b> text is saved in this browser's local storage and uploaded photos in this browser's IndexedDB. They are not sent to a website server. Other devices and browsers will not automatically see these edits. Clearing browser data may erase them.</div>
+</aside>
+
+<script>
+const $ = id => document.getElementById(id);
+const DB_NAME='LocalCoWebsiteEditor', STORE='photos', DB_VERSION=1;
+const defaults={
+ business:'LOCAL&CO.',eyebrow:'Your neighbourhood favourite',
+ headline:'Good things.\\nRight around\\nthe corner.',
+ about:'A welcoming local business with carefully chosen products, friendly service and everything you need in one place. Browse a little, discover something new, then come visit us.',
+ names:['Thoughtful picks','Fresh finds','Everyday essentials'],
+ descs:['Highlight popular items and help visitors find something they will love.','Give new arrivals and seasonal collections the attention they deserve.','Organise your products or services so customers can browse with ease.'],
+ prices:['Ask in store',"See what's new",'Find your pick'],
+ address:'Barnala, Punjab, India',hours:'Monday – Sunday · Add your timings',email:'chetasjindal8@gmail.com',phone:'Add your business number',map:'https://www.google.com/maps'
+};
+let chosenFiles={};
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE)};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function putPhoto(key,file){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(file,key);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
+async function getPhoto(key){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readonly');const req=tx.objectStore(STORE).get(key);req.onsuccess=()=>{db.close();resolve(req.result)};req.onerror=()=>{db.close();reject(req.error)}})}
+async function deletePhotos(){const db=await openDB();return new Promise(resolve=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear();tx.oncomplete=()=>{db.close();resolve()}})}
+function text(id,value){$(id).textContent=value}
+function apply(data){
+ text('brandA',data.business);text('brandB','');text('footerName',data.business);text('eyebrow',data.eyebrow);
+ $('heroTitle').innerHTML=(data.headline||'').split('\\n').map((line,i)=>i===1?'<em>'+escapeHTML(line)+'</em>':escapeHTML(line)).join('<br>');
+ text('heroDesc',data.about);text('address',data.address);text('hours',data.hours);text('emailText',data.email);text('phoneText',data.phone);
+ $('emailLink').href='mailto:'+data.email.trim();$('emailLink').textContent='Email this business ↗';
+ $('mapLink').href=safeMapURL(data.map);
+ for(let i=1;i<=3;i++){text('name'+i,data.names[i-1]);text('desc'+i,data.descs[i-1]);text('price'+i,data.prices[i-1])}
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeMapURL(value){
+ const fallback='https://www.google.com/maps';
+ try{const u=new URL(String(value||fallback).trim());if(u.protocol!=='https:')return fallback;const host=u.hostname.toLowerCase();if(!['google.com','www.google.com','maps.google.com','maps.app.goo.gl','goo.gl'].includes(host))return fallback;return u.href}catch{return fallback}
+}
+function validEmail(value){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value||'').trim())}
+function validateData(d){
+ if(!d.business.trim()||d.business.length>80)throw new Error('Business name must be 1–80 characters.');
+ if(!validEmail(d.email))throw new Error('Enter a valid business email address.');
+ if(d.headline.length>180||d.about.length>1200)throw new Error('Some text is too long. Shorten it and try again.');
+ for(const v of [...d.names,...d.descs,...d.prices,d.eyebrow,d.address,d.hours,d.phone])if(String(v).length>500)throw new Error('One of the fields is too long.');
+ d.map=safeMapURL(d.map);return d;
+}
+function readData(){return validateData({business:$('eBusiness').value||defaults.business,eyebrow:$('eEyebrow').value||defaults.eyebrow,headline:$('eHeadline').value||defaults.headline,about:$('eAbout').value||defaults.about,names:[1,2,3].map(i=>$('eName'+i).value||defaults.names[i-1]),descs:[1,2,3].map(i=>$('eDesc'+i).value||defaults.descs[i-1]),prices:[1,2,3].map(i=>$('ePrice'+i).value||defaults.prices[i-1]),address:$('eAddress').value||defaults.address,hours:$('eHours').value||defaults.hours,email:$('eEmail').value||defaults.email,phone:$('ePhone').value||defaults.phone,map:$('eMap').value||defaults.map})}
+function fillEditor(d){$('eBusiness').value=d.business;$('eEyebrow').value=d.eyebrow;$('eHeadline').value=d.headline;$('eAbout').value=d.about;[1,2,3].forEach(i=>{$('eName'+i).value=d.names[i-1];$('eDesc'+i).value=d.descs[i-1];$('ePrice'+i).value=d.prices[i-1]});$('eAddress').value=d.address;$('eHours').value=d.hours;$('eEmail').value=d.email;$('ePhone').value=d.phone;$('eMap').value=d.map}
+async function loadSaved(){let data;try{data=JSON.parse(localStorage.getItem('localco-site-details'))||defaults}catch{data=defaults}try{data=validateData({...defaults,...data,names:Array.isArray(data.names)?data.names:defaults.names,descs:Array.isArray(data.descs)?data.descs:defaults.descs,prices:Array.isArray(data.prices)?data.prices:defaults.prices})}catch{data=defaults}apply(data);fillEditor(data);for(let key of ['hero','1','2','3']){try{const blob=await getPhoto(key);if(blob){const url=URL.createObjectURL(blob);$(''+(key==='hero'?'heroImg':'photo'+key)).src=url}}catch(e){}}}
+function openEditor(){ $('editor').classList.add('open'); $('editor').setAttribute('aria-hidden','false'); }
+function closeEditor(){ $('editor').classList.remove('open'); $('editor').setAttribute('aria-hidden','true'); }
+$('editToggle').addEventListener('click', openEditor);
+$('closeEditor').addEventListener('click', closeEditor);
+$
+('editor').setAttribute('aria-hidden','true');
+[['eHeroPhoto','hero'],['ePhoto1','1'],['ePhoto2','2'],['ePhoto3','3']].forEach(([input,key])=>{$(input).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!['image/jpeg','image/png','image/webp','image/gif'].includes(f.type)){e.target.value='';$('status').textContent='Use a JPG, PNG, WEBP or GIF image.';return}if(f.size>5*1024*1024){e.target.value='';$('status').textContent='Image must be 5 MB or smaller.';return}$('status').textContent='Photo selected. Save changes to store it on this device.';chosenFiles[key]=f})});
+$('saveBtn').onclick=async()=>{try{const data=readData();localStorage.setItem('localco-site-details',JSON.stringify(data));apply(data);for(const [key,file] of Object.entries(chosenFiles)){await putPhoto(key,file);const url=URL.createObjectURL(file);$(key==='hero'?'heroImg':'photo'+key).src=url}chosenFiles={};$('status').textContent='Saved on this device. Your changes are now visible.'}catch(err){$('status').textContent=err.message||'Could not save. Browser storage may be full.'}}
+$('resetBtn').onclick=async()=>{if(!confirm('Reset all edits and uploaded photos on this device?'))return;localStorage.removeItem('localco-site-details');await deletePhotos();chosenFiles={};fillEditor(defaults);apply(defaults);location.reload()};
+document.querySelectorAll('.section,.trust,.banner,.contact-box,.visual').forEach(el=>el.classList.add('reveal'));
+if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
+// Scroll-driven camera: subtle parallax and focus shift, throttled to animation frames.
+const sceneImage=document.querySelector('.hero-scene-image');
+const explodedStage=document.querySelector('.exploded-stage');
+let cameraTick=false;
+function moveCamera(){
+  if(cameraTick)return;cameraTick=true;
+  requestAnimationFrame(()=>{
+    const y=window.scrollY||0;
+    if(sceneImage){const shift=Math.min(y*.22,150);sceneImage.style.transform=`translate3d(0,${shift}px,0) scale(${1.08+Math.min(y/9000,.05)})`;sceneImage.style.filter=`brightness(${Math.max(.34,.48-y/4200)}) saturate(.72) contrast(1.12) blur(${Math.min(y/900,1.1)}px)`;}
+    if(explodedStage){const r=explodedStage.getBoundingClientRect();const progress=Math.max(-1,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));explodedStage.style.transform=`rotateY(${progress*5}deg) rotateX(${progress*-2}deg)`;}
+    cameraTick=false;
+  });
+}
+window.addEventListener('scroll',moveCamera,{passive:true});window.addEventListener('resize',moveCamera);moveCamera();
+loadSaved().catch(()=>{apply(defaults);fillEditor(defaults);});
+</script>
+</body>
+</html>
